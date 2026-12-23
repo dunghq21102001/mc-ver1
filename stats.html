@@ -162,6 +162,21 @@
       color: #ffd3dd;
       border-color: rgba(235, 116, 142, 0.38);
     }
+    .badge--decor {
+      background: rgba(44, 138, 92, 0.24);
+      color: #c8f5dc;
+      border-color: rgba(96, 204, 146, 0.42);
+    }
+    .decor-box {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(34, 96, 66, 0.22);
+      border-left: 3px solid #63c790;
+      color: #e4fced;
+      font-size: 0.88rem;
+      line-height: 1.48;
+    }
     .meta {
       font-size: 0.84rem;
       color: #99b4da;
@@ -209,7 +224,7 @@
 
     <section class="card">
       <div class="row">
-        <input id="adminKeyInput" type="password" placeholder="Nhập ADMIN_KEY (mặc định: noel2026)" />
+        <input id="adminKeyInput" type="password" placeholder="Nhập ADMIN_KEY" />
         <button id="loadBtn" type="button">Xem thống kê</button>
       </div>
       <div class="status-msg" id="statusMsg"></div>
@@ -234,6 +249,8 @@
   </div>
 
   <script>
+    // Bật true khi muốn hiện lại phần thống kê Trang trí cây thông & treo tất
+    const SHOW_DECOR_STATS = false;
     const params = new URLSearchParams(window.location.search);
     const keyInput = document.getElementById("adminKeyInput");
     const statusMsg = document.getElementById("statusMsg");
@@ -307,6 +324,7 @@
           <div class="metric"><div class="metric__val">${s.totalVisits}</div><div class="metric__lbl">Tổng lượt mở link</div></div>
           <div class="metric"><div class="metric__val">${s.uniqueRecipients}</div><div class="metric__lbl">Người có ?to= đã mở</div></div>
           <div class="metric"><div class="metric__val">${s.giftOpenedCount}</div><div class="metric__lbl">Lượt đã mở hộp quà</div></div>
+          ${SHOW_DECOR_STATS ? `<div class="metric"><div class="metric__val">${s.decoratedCount || 0}</div><div class="metric__lbl">Đã trang trí cây &amp; tất</div></div>` : ""}
           <div class="metric"><div class="metric__val">${s.totalReplies}</div><div class="metric__lbl">Lời nhắn gửi lại</div></div>
         `;
 
@@ -320,6 +338,25 @@
           const reactBadges = (p.activeReactions || [])
             .map((r) => `<span class="badge badge--react">${escapeHtml(r)}</span>`)
             .join("");
+          const decorBadge = SHOW_DECOR_STATS
+            ? (p.decoration
+                ? `<span class="badge badge--decor">Trang trí: ${p.decoration.ornamentCount || 0} đồ · ${p.decoration.stockingCount || 0} tất</span>`
+                : p.decorOpened
+                  ? `<span class="badge badge--decor">Đã vào góc lò sưởi</span>`
+                  : "")
+            : "";
+          const stockingNames = p.decoration && Array.isArray(p.decoration.stockings)
+            ? p.decoration.stockings
+                .map((st) => (st.label ? st.label : "(không ghi tên)"))
+                .join(", ")
+            : "";
+          const decorHtml = SHOW_DECOR_STATS && p.decoration
+            ? `<div class="decor-box">
+                Cây thông: <strong>${p.decoration.ornamentCount || 0}</strong> món (đèn ${p.decoration.lightsOn === false ? "tắt" : "bật"})
+                ${stockingNames ? ` · Tất treo bên lò sưởi: <strong>${escapeHtml(stockingNames)}</strong>` : " · Chưa treo tất"}
+                <span class="reply-time">Lưu lúc ${fmtTime(p.decoration.savedAt)}</span>
+              </div>`
+            : "";
           const repliesHtml = (p.replies || [])
             .map((rp) => `<div class="reply-box">${escapeHtml(rp.message)}<span class="reply-time">${fmtTime(rp.at)}</span></div>`)
             .join("");
@@ -330,6 +367,7 @@
                 <div class="badges">
                   <span class="badge">Mở link ${p.visitCount} lần</span>
                   <span class="badge ${p.giftOpened ? "badge--gift" : ""}">${p.giftOpened ? "Đã mở hộp quà" : "Chưa mở hộp quà"}</span>
+                  ${decorBadge}
                   ${reactBadges}
                 </div>
               </div>
@@ -337,6 +375,7 @@
                 Lần đầu: ${fmtTime(p.firstOpenedAt)} · Gần nhất: ${fmtTime(p.lastSeenAt)}
                 ${p.devices && p.devices.length ? ` · ${escapeHtml(p.devices.join(", "))}` : ""}
               </div>
+              ${decorHtml}
               ${repliesHtml}
             </div>
           `;

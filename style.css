@@ -85,12 +85,12 @@ html.is-scroll-locked body {
   filter: saturate(1.04) contrast(1.03);
 }
 
-/* Màn sương đêm tinh tế giữ làng tuyết 2 bên rực rỡ ấm áp, đồng thời tạo độ sâu cho cây thông & chữ ở giữa */
+/* Màn sương đêm tinh tế giữ làng tuyết 3D hai bên rực rỡ nổi khối, đồng thời tạo độ tương phản sắc nét cho chữ & bộ đếm ở giữa */
 .bg-photo-veil {
   background:
-    radial-gradient(ellipse 46% 36% at 50% 84%, rgba(7, 12, 24, 0.52) 0%, rgba(7, 12, 24, 0.22) 54%, transparent 82%),
-    radial-gradient(ellipse 68% 54% at 50% 34%, rgba(10, 16, 32, 0.16) 0%, transparent 74%),
-    linear-gradient(180deg, rgba(6, 10, 22, 0.26) 0%, transparent 24%, transparent 78%, rgba(6, 10, 20, 0.42) 100%);
+    radial-gradient(ellipse 48% 38% at 50% 84%, rgba(7, 13, 28, 0.62) 0%, rgba(7, 13, 28, 0.30) 56%, transparent 84%),
+    radial-gradient(ellipse 68% 52% at 50% 32%, rgba(9, 15, 32, 0.16) 0%, transparent 74%),
+    linear-gradient(180deg, rgba(6, 10, 22, 0.24) 0%, transparent 24%, transparent 74%, rgba(6, 11, 24, 0.56) 100%);
 }
 
 .bg-moon {
@@ -1337,13 +1337,37 @@ svg.mainSVG.is-music-playing .treeStar {
   z-index: 1;
 }
 
-/* Lớp phủ đêm dịu nhẹ ở Màn 2 giúp cảnh làng tuyết thật phía sau hòa sâu làm nền cho hộp quà & vòng nguyệt quế */
+/* Nền 3D đêm Giáng sinh chuyên biệt cho Màn 2 (bệ đá phủ sương đêm + rừng thông & đốm bokeh vàng ấm xa mờ) */
+.gift-bg-photo-layer,
+.gift-bg-photo-picture,
+.gift-bg-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gift-bg-photo-layer {
+  z-index: 0;
+}
+
+.gift-bg-photo-img {
+  object-fit: cover;
+  object-position: center bottom;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: saturate(1.06) contrast(1.04);
+}
+
+/* Lớp chiều sâu không khí đêm dịu nhẹ giúp vòng nguyệt quế, hộp quà & tấm thiệp nổi khối sắc nét */
 .gift-bg-atmosphere {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background:
-    radial-gradient(ellipse 56% 52% at 50% 44%, rgba(9, 14, 28, 0.34) 0%, rgba(10, 15, 30, 0.56) 64%, rgba(8, 12, 24, 0.72) 100%),
-    linear-gradient(180deg, rgba(8, 12, 24, 0.52) 0%, rgba(10, 15, 28, 0.28) 46%, rgba(10, 15, 28, 0.48) 100%);
+    radial-gradient(ellipse 52% 48% at 50% 44%, rgba(8, 12, 24, 0.16) 0%, rgba(8, 12, 24, 0.34) 68%, rgba(6, 10, 20, 0.54) 100%),
+    linear-gradient(180deg, rgba(6, 10, 20, 0.42) 0%, transparent 22%, transparent 84%, rgba(6, 10, 20, 0.36) 100%);
 }
 
 /* Đốm bokeh ấm áp rải nền sau (thuần CSS radial-gradient, không dùng blur) */
@@ -1816,7 +1840,7 @@ svg.mainSVG.is-music-playing .treeStar {
 .gift-wreath-halo {
   position: absolute;
   left: 50%;
-  top: 44%;
+  top: 47%;
   width: clamp(410px, 64vmin, 680px);
   height: clamp(410px, 64vmin, 680px);
   transform: translate(-50%, -50%);
@@ -1830,11 +1854,11 @@ svg.mainSVG.is-music-playing .treeStar {
   z-index: 2;
 }
 
-/* Vòng nguyệt quế lá thông 3D ôm lấy hộp quà nằm chính giữa vòng (luôn nằm trên lớp đồi tuyết) */
+/* Vòng nguyệt quế lá thông 3D ôm lấy hộp quà nằm chính giữa vòng */
 .gift-bg-wreath {
   position: absolute;
   left: 50%;
-  top: 44%;
+  top: 47%;
   width: clamp(420px, 64vmin, 650px);
   height: auto;
   transform: translate(-50%, -50%);
@@ -1889,22 +1913,22 @@ svg.mainSVG.is-music-playing .treeStar {
 .gift-bg-left-cluster,
 .gift-bg-right-cluster {
   position: absolute;
-  bottom: clamp(10px, 2.2vh, 26px);
+  bottom: clamp(16px, 3.2vh, 34px);
   height: auto;
   z-index: 3;
   user-select: none;
   -webkit-user-drag: none;
-  filter: drop-shadow(0 8px 14px rgba(56, 86, 128, 0.28));
+  filter: drop-shadow(0 14px 20px rgba(3, 8, 20, 0.72));
 }
 
 .gift-bg-left-cluster {
-  left: clamp(18px, 6.5vw, 120px);
-  width: clamp(175px, 23vw, 315px);
+  left: clamp(22px, 7.5vw, 136px);
+  width: clamp(170px, 21vw, 295px);
 }
 
 .gift-bg-right-cluster {
-  right: clamp(14px, 5.5vw, 105px);
-  width: clamp(210px, 28vw, 385px);
+  right: clamp(18px, 6.5vw, 118px);
+  width: clamp(204px, 26vw, 360px);
 }
 
 .gift-stage {
@@ -2325,6 +2349,792 @@ svg.mainSVG.is-music-playing .treeStar {
   color: #8f1b2e;
 }
 
+/* Lời mời trang trí cây thông & treo tất bên lò sưởi tinh tế ở chân tấm thiệp */
+.gift-decor-invite {
+  margin-top: 2px;
+  padding-top: 7px;
+  width: 100%;
+  border-top: 1px solid rgba(148, 114, 72, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.gift-decor-invite[hidden] {
+  display: none;
+}
+
+.gift-decor-invite__ask {
+  font-family: "Lora", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.78rem;
+  color: #634235;
+  line-height: 1.35;
+}
+
+.gift-decor-invite__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 2px;
+  border: 1px solid #1b4d37;
+  background: linear-gradient(180deg, #256145 0%, #16402c 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(232, 202, 146, 0.34),
+    0 2px 7px rgba(18, 48, 34, 0.28);
+  color: #fbf4e6;
+  font-family: "Lora", Georgia, serif;
+  font-weight: 600;
+  font-size: 0.79rem;
+  letter-spacing: 0.015em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 0.18s ease, transform 0.15s ease;
+}
+
+.gift-decor-invite__btn:hover {
+  filter: brightness(1.09);
+  transform: translateY(-1px);
+}
+
+.gift-decor-invite__btn:active {
+  transform: scale(0.97);
+}
+
+/* =========================================================================
+   Góc Giáng sinh ấm áp: Trang trí cây thông Noel & treo tất bên lò sưởi 3D
+   ========================================================================= */
+html.is-decor-open,
+html.is-decor-open body {
+  overflow: hidden !important;
+  touch-action: none;
+}
+
+.decor-studio {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.36s ease;
+}
+
+.decor-studio[hidden] {
+  display: none;
+}
+
+.decor-studio.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.decor-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 68% 62% at 68% 66%, rgba(168, 76, 26, 0.24) 0%, transparent 66%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 214, 168, 0.022) 0px,
+      rgba(255, 214, 168, 0.022) 2px,
+      transparent 2px,
+      transparent 78px
+    ),
+    linear-gradient(180deg, #1b1314 0%, #261918 48%, #1a1110 82%, #130c0b 100%);
+}
+
+.decor-fire-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 58% 54% at 66% 68%,
+    rgba(255, 146, 54, 0.24) 0%,
+    rgba(220, 96, 32, 0.1) 46%,
+    transparent 76%
+  );
+  animation: decorFireBreath 2.6s ease-in-out infinite;
+}
+
+@keyframes decorFireBreath {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.decor-topbar {
+  position: relative;
+  z-index: 5;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px 8px;
+  background: linear-gradient(180deg, rgba(16, 10, 10, 0.86) 0%, rgba(16, 10, 10, 0.18) 100%);
+}
+
+.decor-heading {
+  text-align: center;
+  min-width: 0;
+}
+
+.decor-title {
+  margin: 0;
+  font-family: "Dancing Script", cursive;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+  color: #fff3dd;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  line-height: 1.1;
+}
+
+.decor-subtitle {
+  margin: 2px 0 0;
+  font-family: "Lora", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.76rem, 1.2vw, 0.88rem);
+  color: rgba(242, 224, 198, 0.82);
+}
+
+.decor-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.decor-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(226, 192, 138, 0.34);
+  background: rgba(34, 22, 19, 0.78);
+  color: #f7ead5;
+  font-family: "Lora", Georgia, serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease, filter 0.18s ease;
+}
+
+.decor-top-btn:hover:not(:disabled) {
+  background: rgba(58, 36, 28, 0.9);
+  border-color: rgba(242, 206, 148, 0.62);
+}
+
+.decor-top-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.decor-top-btn.is-active {
+  background: rgba(176, 122, 42, 0.34);
+  border-color: rgba(252, 218, 142, 0.72);
+  color: #fff6df;
+}
+
+.decor-top-btn--save {
+  border-color: #6a1324;
+  background: linear-gradient(180deg, #982034 0%, #6f1223 100%);
+  box-shadow: inset 0 0 0 1px rgba(242, 204, 142, 0.3);
+  color: #fff7ea;
+}
+
+.decor-top-btn--save:hover:not(:disabled) {
+  background: linear-gradient(180deg, #a6253b 0%, #7d1628 100%);
+}
+
+.decor-stage-wrap {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 4px 16px 0;
+  overflow: hidden;
+}
+
+.decor-room {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 44px);
+}
+
+/* Cửa sổ đêm mùa đông có tuyết ở góc tường trái */
+.decor-window {
+  position: absolute;
+  left: 3%;
+  top: 6%;
+  width: clamp(92px, 12vw, 150px);
+  aspect-ratio: 4 / 5;
+  border-radius: 4px;
+  border: 5px solid #3f2618;
+  box-shadow:
+    inset 0 0 18px rgba(10, 18, 38, 0.8),
+    0 8px 20px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.decor-window__sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 72% 24%, rgba(255, 246, 218, 0.85) 0%, rgba(255, 246, 218, 0.2) 8%, transparent 18%),
+    radial-gradient(circle at 26% 36%, #ffffff 0%, transparent 2%),
+    radial-gradient(circle at 60% 58%, #ffffff 0%, transparent 1.8%),
+    radial-gradient(circle at 42% 20%, #d8f2ff 0%, transparent 1.6%),
+    linear-gradient(180deg, #0b1428 0%, #152544 68%, #22385c 100%);
+}
+
+.decor-window__mullion-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  transform: translateX(-50%);
+  background: #3a2316;
+}
+
+.decor-window__mullion-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 4px;
+  background: #3a2316;
+}
+
+.decor-window__frost {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18%;
+  background: linear-gradient(180deg, transparent, rgba(226, 242, 255, 0.36));
+}
+
+.decor-floor {
+  position: absolute;
+  left: -20vw;
+  right: -20vw;
+  bottom: 0;
+  height: 14%;
+  min-height: 44px;
+  background:
+    radial-gradient(ellipse 42% 85% at 62% 10%, rgba(255, 148, 56, 0.24) 0%, transparent 72%),
+    linear-gradient(180deg, #2d1b13 0%, #1d110c 55%, #120a07 100%);
+  border-top: 2px solid rgba(92, 56, 36, 0.55);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Khu vực cây thông Noel (bên trái) */
+.decor-tree-zone {
+  position: relative;
+  z-index: 2;
+  height: min(95%, 520px);
+  aspect-ratio: 380 / 490;
+  flex: 0 1 auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.decor-tree-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.52));
+  pointer-events: none;
+}
+
+.decor-tree-lights {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.decor-tree-lights.is-on {
+  opacity: 1;
+}
+
+.dt-bulb {
+  animation: dtBulbTwinkle 2.4s ease-in-out infinite;
+}
+
+.dt-bulb--2 {
+  animation-delay: -0.8s;
+  animation-duration: 2.9s;
+}
+
+.dt-bulb--3 {
+  animation-delay: -1.6s;
+  animation-duration: 2.1s;
+}
+
+@keyframes dtBulbTwinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.decor-topper-slot {
+  position: absolute;
+  left: 50%;
+  top: 8.5%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 224, 152, 0.55);
+  background: radial-gradient(circle, rgba(255, 232, 168, 0.16), transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.decor-tree-zone.is-topper-hint .decor-topper-slot {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.decor-ornaments-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.placed-ornament {
+  position: absolute;
+  width: clamp(28px, 3.6vw, 40px);
+  height: clamp(28px, 3.6vw, 40px);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+  touch-action: none;
+  z-index: 4;
+}
+
+.placed-ornament--topper {
+  width: clamp(46px, 5.4vw, 60px);
+  height: clamp(46px, 5.4vw, 60px);
+  z-index: 5;
+}
+
+.placed-ornament:active {
+  cursor: grabbing;
+}
+
+.placed-ornament svg,
+.placed-ornament img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.placed-ornament__del {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 238, 210, 0.7);
+  background: rgba(128, 20, 36, 0.94);
+  color: #fff6e6;
+  font-size: 11px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.16s ease;
+}
+
+.placed-ornament:hover .placed-ornament__del,
+.placed-ornament.is-selected-item .placed-ornament__del {
+  opacity: 1;
+}
+
+/* Khu vực lò sưởi đá 3D & 5 móc đồng treo tất (bên phải) */
+.decor-hearth-zone {
+  position: relative;
+  z-index: 2;
+  height: min(92%, 495px);
+  aspect-ratio: 460 / 440;
+  flex: 0 1 auto;
+}
+
+.decor-hearth-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+}
+
+.fp-candle {
+  animation: fpCandleFlicker 2.2s ease-in-out infinite;
+}
+
+.fp-candle--2 {
+  animation-delay: -1.1s;
+  animation-duration: 2.6s;
+}
+
+@keyframes fpCandleFlicker {
+  0%,
+  100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.decor-fire-canvas {
+  position: absolute;
+  left: 22.8%;
+  top: 49%;
+  width: 54.4%;
+  height: 41.5%;
+  cursor: pointer;
+  z-index: 2;
+  border-radius: 44% 44% 4% 4% / 20% 20% 2% 2%;
+}
+
+/* 5 móc đồng treo tất dọc thanh bệ gỗ lò sưởi */
+.decor-hooks-layer {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 38.2%;
+  height: 36%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.decor-hook {
+  position: absolute;
+  top: 0;
+  width: 19%;
+  height: 100%;
+  transform: translateX(-50%);
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.decor-hook[data-hook="0"] { left: 10%; }
+.decor-hook[data-hook="1"] { left: 30%; }
+.decor-hook[data-hook="2"] { left: 50%; }
+.decor-hook[data-hook="3"] { left: 70%; }
+.decor-hook[data-hook="4"] { left: 90%; }
+
+.decor-hook__peg {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe6ad 0%, #c69142 58%, #6c4616 100%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(255, 224, 152, 0.18);
+  flex: 0 0 auto;
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.decor-hook.is-drop-ready .decor-hook__peg,
+.decor-hook:hover .decor-hook__peg {
+  transform: scale(1.24);
+  box-shadow: 0 0 14px rgba(255, 220, 134, 0.92), 0 0 0 3px rgba(255, 224, 152, 0.45);
+}
+
+.decor-hook__slot {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  margin-top: -3px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  transform-origin: top center;
+}
+
+.decor-hook.is-drop-ready:not(.has-stocking) .decor-hook__slot::after {
+  content: "+";
+  margin-top: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 224, 158, 0.68);
+  color: rgba(255, 232, 178, 0.85);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 214, 138, 0.1);
+}
+
+.hung-stocking {
+  position: relative;
+  width: clamp(54px, 7.2vw, 76px);
+  height: auto;
+  transform-origin: top center;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.58));
+}
+
+.hung-stocking svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hung-stocking__name {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 14%;
+  text-align: center;
+  font-family: "Dancing Script", cursive;
+  font-weight: 700;
+  font-size: clamp(0.68rem, 0.95vw, 0.84rem);
+  line-height: 1.12;
+  color: #7c1828;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.hung-stocking__del {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 238, 210, 0.72);
+  background: rgba(126, 20, 36, 0.92);
+  color: #fff5e4;
+  font-size: 11px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.16s ease;
+}
+
+.decor-hook:hover .hung-stocking__del,
+.decor-hook.is-selected-item .hung-stocking__del {
+  opacity: 1;
+}
+
+/* Khay chọn đồ trang trí & tất ở cạnh dưới */
+.decor-dock {
+  position: relative;
+  z-index: 6;
+  flex: 0 0 auto;
+  background: linear-gradient(180deg, rgba(24, 15, 13, 0.94) 0%, rgba(16, 10, 9, 0.98) 100%);
+  border-top: 1px solid rgba(218, 178, 118, 0.3);
+  padding: 8px 16px 12px;
+  box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.5);
+}
+
+.decor-dock__tabs {
+  max-width: 1080px;
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.decor-tab {
+  padding: 6px 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(216, 178, 120, 0.28);
+  background: rgba(44, 28, 22, 0.55);
+  color: rgba(242, 224, 198, 0.8);
+  font-family: "Lora", Georgia, serif;
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.decor-tab.is-active {
+  background: linear-gradient(180deg, #8c1e31 0%, #641221 100%);
+  border-color: rgba(240, 202, 138, 0.55);
+  color: #fff8eb;
+}
+
+.decor-toast {
+  margin-left: auto;
+  font-family: "Lora", Georgia, serif;
+  font-style: italic;
+  font-size: 0.84rem;
+  color: #ffe2ad;
+}
+
+.decor-panel {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.decor-panel[hidden] {
+  display: none;
+}
+
+.decor-palette {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.decor-palette::-webkit-scrollbar {
+  display: none;
+}
+
+.decor-item-btn {
+  flex: 0 0 auto;
+  min-width: 78px;
+  padding: 6px 8px 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(214, 176, 120, 0.24);
+  background: rgba(42, 27, 22, 0.72);
+  color: #f4e6d0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.15s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.decor-item-btn:hover {
+  background: rgba(62, 39, 30, 0.88);
+  border-color: rgba(244, 208, 146, 0.56);
+  transform: translateY(-2px);
+}
+
+.decor-item-btn.is-active {
+  background: rgba(146, 36, 54, 0.36);
+  border-color: #f0ca86;
+  box-shadow: 0 0 12px rgba(240, 202, 134, 0.25);
+}
+
+.decor-item-btn__preview {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.decor-item-btn__preview svg,
+.decor-item-btn__preview img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.decor-item-btn__label {
+  font-family: "Quicksand", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.decor-stocking-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.decor-stocking-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  font-family: "Lora", Georgia, serif;
+  font-size: 0.84rem;
+  color: #f2dfc2;
+}
+
+.decor-stocking-field input {
+  width: 152px;
+  padding: 7px 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(226, 188, 130, 0.42);
+  background: rgba(20, 12, 11, 0.85);
+  color: #fff6e6;
+  font-family: "Lora", Georgia, serif;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.decor-stocking-field input:focus {
+  border-color: #f0ca86;
+}
+
+.decor-drag-ghost {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.14);
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.58));
+  will-change: left, top;
+}
+
 /* Đốm mực & ánh vàng mảnh tỏa nhẹ khi đóng dấu cảm xúc */
 .react-float-pop {
   position: fixed;
@@ -2656,8 +3466,8 @@ html.on-page-2 .bg-star-glint {
 
   .bg-photo-veil {
     background:
-      radial-gradient(ellipse 76% 40% at 50% 80%, rgba(7, 12, 24, 0.56) 0%, rgba(7, 12, 24, 0.24) 58%, transparent 88%),
-      linear-gradient(180deg, rgba(6, 10, 22, 0.22) 0%, transparent 24%, transparent 66%, rgba(6, 10, 22, 0.58) 100%);
+      radial-gradient(ellipse 84% 44% at 50% 78%, rgba(7, 13, 28, 0.68) 0%, rgba(7, 13, 28, 0.34) 58%, transparent 88%),
+      linear-gradient(180deg, rgba(6, 10, 22, 0.22) 0%, transparent 24%, transparent 60%, rgba(6, 11, 24, 0.68) 100%);
   }
 
   .bg-bough--left {
@@ -2874,6 +3684,159 @@ html.on-page-2 .bg-star-glint {
 
   .gift-card__sign {
     font-size: 1.32rem;
+  }
+
+  /* Responsive mobile cho Góc trang trí cây thông & lò sưởi (pan mượt giữa 2 khu vực cỡ lớn) */
+  .decor-topbar {
+    flex-wrap: wrap;
+    padding: 8px 10px 6px;
+    gap: 6px;
+  }
+
+  .decor-heading {
+    order: 3;
+    flex: 1 0 100%;
+  }
+
+  .decor-title {
+    font-size: 1.46rem;
+  }
+
+  .decor-subtitle {
+    font-size: 0.76rem;
+  }
+
+  .decor-top-btn {
+    padding: 5px 9px;
+    font-size: 0.76rem;
+  }
+
+  .decor-stage-wrap {
+    padding: 0;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+
+  .decor-room {
+    width: 200vw;
+    max-width: none;
+    justify-content: flex-start;
+    align-items: flex-end;
+    gap: 0;
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .decor-room.is-focus-stockings {
+    transform: translateX(-100vw);
+  }
+
+  .decor-window {
+    display: block;
+    left: 6vw;
+    top: 4%;
+    width: 96px;
+  }
+
+  .decor-floor {
+    left: -10vw;
+    right: -10vw;
+    height: 11%;
+  }
+
+  .decor-tree-zone {
+    flex: 0 0 auto;
+    width: min(88vw, 356px);
+    height: auto;
+    max-height: 92%;
+    aspect-ratio: 380 / 490;
+    margin-left: calc((100vw - min(88vw, 356px)) * 0.5);
+    margin-right: calc((100vw - min(88vw, 356px)) * 0.5);
+    padding: 0;
+    display: block;
+  }
+
+  .decor-tree-zone .decor-tree-svg {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+
+  .decor-hearth-zone {
+    flex: 0 0 auto;
+    width: min(94vw, 378px);
+    height: auto;
+    max-height: 90%;
+    aspect-ratio: 460 / 440;
+    margin-left: calc((100vw - min(94vw, 378px)) * 0.5);
+    margin-right: calc((100vw - min(94vw, 378px)) * 0.5);
+  }
+
+  .placed-ornament {
+    width: 34px;
+    height: 34px;
+  }
+
+  .placed-ornament--topper {
+    width: 52px;
+    height: 52px;
+  }
+
+  .decor-hook__peg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .decor-dock {
+    padding: 7px 10px 10px;
+  }
+
+  .decor-tab {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+
+  .decor-toast {
+    width: 100%;
+    margin-left: 0;
+    font-size: 0.78rem;
+  }
+
+  .decor-item-btn {
+    min-width: 72px;
+    padding: 5px 6px;
+  }
+
+  .decor-item-btn__preview {
+    width: 30px;
+    height: 30px;
+  }
+
+  .decor-stocking-field {
+    width: 100%;
+    font-size: 0.8rem;
+  }
+
+  .decor-stocking-field input {
+    flex: 1 1 auto;
+    padding: 6px 8px;
+    font-size: 0.86rem;
+  }
+
+  .hung-stocking {
+    width: 58px;
+  }
+
+  .hung-stocking__name {
+    font-size: 0.68rem;
+    top: 13.5%;
+  }
+
+  .hung-stocking__del,
+  .placed-ornament__del {
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
   }
 }
 

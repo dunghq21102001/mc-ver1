@@ -598,6 +598,8 @@ async function trackCardEvent(eventName, extra = {}) {
 
 // Ghi nhận ngay khoảnh khắc người nhận nhấp vào link (?to=...)
 trackCardEvent("page_open");
+window.xmasTrackEvent = trackCardEvent;
+window.xmasRecipientName = recipientName;
 
 // =========================================================================
 // Hiệu ứng viết tay từng nét cho chữ "Christmas" giống ảnh mẫu
@@ -1359,6 +1361,7 @@ if (scrollCueEl && giftSectionEl) {
   window.addEventListener(
     "wheel",
     (event) => {
+      if (document.documentElement.classList.contains("is-decor-open")) return;
       if (event.ctrlKey) return;
       if (event.target && event.target.closest && event.target.closest(".gift-reply-input")) return;
       event.preventDefault();
@@ -1386,6 +1389,7 @@ if (scrollCueEl && giftSectionEl) {
 
   // Phím mũi tên / PageUp / PageDown / Space: chỉ mở sau khi hộp quà đã rớt (bỏ qua khi đang gõ lời nhắn)
   window.addEventListener("keydown", (event) => {
+    if (document.documentElement.classList.contains("is-decor-open")) return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const tag = event.target && event.target.tagName;
     if (
@@ -1418,6 +1422,7 @@ if (scrollCueEl && giftSectionEl) {
   window.addEventListener(
     "touchstart",
     (event) => {
+      if (document.documentElement.classList.contains("is-decor-open")) return;
       touchInsideInteract = Boolean(
         event.target && event.target.closest && event.target.closest(".gift-card__interact")
       );
@@ -1433,6 +1438,7 @@ if (scrollCueEl && giftSectionEl) {
   window.addEventListener(
     "touchend",
     (event) => {
+      if (document.documentElement.classList.contains("is-decor-open")) return;
       if (!giftDropCompleted || touchInsideInteract) return;
       if (event.changedTouches.length !== 1) return;
       const deltaY = touchStartY - event.changedTouches[0].clientY;
@@ -1448,6 +1454,7 @@ if (scrollCueEl && giftSectionEl) {
   window.addEventListener(
     "scroll",
     () => {
+      if (document.documentElement.classList.contains("is-decor-open")) return;
       if (!giftDropCompleted) {
         if (window.scrollY > 0) {
           window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -3253,6 +3260,9 @@ if (skyCanvas && skyCtx) {
   }
 
   window.addEventListener("keydown", (event) => {
+    if (document.documentElement.classList.contains("is-decor-open")) return;
+    const tag = event.target && event.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
     if (
       (event.key === "s" || event.key === "S") &&
       !event.ctrlKey &&
@@ -4165,6 +4175,7 @@ if (trailCanvas && trailCtx) {
   }
 
   window.addEventListener("pointerdown", (event) => {
+    if (document.documentElement.classList.contains("is-decor-open")) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
     requestMobileSensorsIfNeeded();
 
@@ -4208,6 +4219,7 @@ if (trailCanvas && trailCtx) {
   });
 
   window.addEventListener("pointermove", (event) => {
+    if (document.documentElement.classList.contains("is-decor-open")) return;
     const isMouse = event.pointerType === "mouse";
 
     if (!isMouse && (!isPointerDown || event.pointerId !== activePointerId)) {
