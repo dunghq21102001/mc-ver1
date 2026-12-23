@@ -1,0 +1,14 @@
+{
+  "name": "merry-christmas-card",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Thiệp Giáng sinh 3D tương tác kèm theo dõi lượt mở ?to=, thả reaction và gửi lời nhắn lưu MongoDB (Vercel & Netlify ready)",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "start": "node dev-server.js"
+  },
+  "dependencies": {
+    "mongodb": "^6.12.0"
+  }
+}
+
