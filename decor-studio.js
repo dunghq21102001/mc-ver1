@@ -1,9 +1,14 @@
 // =========================================================================
 // Góc Giáng sinh bên lò sưởi: Tự tay trang trí cây thông Noel & treo tất ghi tên
 // =========================================================================
-(function initDecorStudio() {
-  const studioEl = document.getElementById("decorStudio");
+(function bootstrapDecorStudio() {
+  let initialized = false;
   const openBtn = document.getElementById("openDecorStudioBtn");
+
+  function initDecorStudio() {
+    if (initialized) return;
+    initialized = true;
+    const studioEl = document.getElementById("decorStudio");
   const closeBtn = document.getElementById("closeDecorStudioBtn");
   const counterEl = document.getElementById("decorCounter");
   const lightsBtn = document.getElementById("decorLightsBtn");
@@ -1409,4 +1414,33 @@
     hangStockingOnHook,
     getState: () => cloneState(state)
   };
+  }
+
+  // Trì hoãn khởi tạo Decor Studio sang lúc trình duyệt rảnh để không chặn giây đầu mở trang
+  if (openBtn) {
+    openBtn.addEventListener(
+      "click",
+      () => {
+        if (!initialized) {
+          initDecorStudio();
+          if (window.xmasDecorStudio) window.xmasDecorStudio.open();
+        }
+      },
+      { once: true }
+    );
+  }
+
+  const scheduleInit = () => {
+    if (typeof requestIdleCallback === "function") {
+      requestIdleCallback(initDecorStudio, { timeout: 3500 });
+    } else {
+      setTimeout(initDecorStudio, 2200);
+    }
+  };
+
+  if (document.readyState === "complete") {
+    scheduleInit();
+  } else {
+    window.addEventListener("load", scheduleInit, { once: true });
+  }
 })();

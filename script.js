@@ -1962,6 +1962,38 @@ function dropGiftFromSleigh(startX, startY) {
   });
 }
 
+// Giải mã sẵn ảnh theo từng giai đoạn sau khi Màn 1 đã ổn định để không tranh băng thông lúc tải trang
+function warmImageElements(selector) {
+  const imgs = document.querySelectorAll(selector);
+  imgs.forEach((img) => {
+    if (img.loading === "lazy") {
+      img.loading = "eager";
+    }
+    if (typeof img.decode === "function") {
+      img.decode().catch(() => {});
+    }
+  });
+}
+
+function scheduleStagedAssetWarmup() {
+  // Giai đoạn 1 (~1.5s): Giải mã trước 16 khớp Ông già Noel & hộp quà rơi để tới 4.5s bay mượt 0 khựng
+  setTimeout(() => {
+    warmImageElements("#santaFlightLayer img, .gift-drop-layer img");
+  }, 1500);
+
+  // Giai đoạn 2 (~4.2s): Tải & giải mã ngầm ảnh Màn 2 khi Màn 1 đã vẽ xong, cuộn xuống là hiện tức thì
+  setTimeout(() => {
+    const warmPage2 = () => warmImageElements("#giftSection img");
+    if (typeof requestIdleCallback === "function") {
+      requestIdleCallback(warmPage2, { timeout: 2000 });
+    } else {
+      warmPage2();
+    }
+  }, 4200);
+}
+
+scheduleStagedAssetWarmup();
+
 // Khởi chạy ông già Noel bay ngang ngay sau khi cây thông vẽ xong (~4.5s)
 function scheduleSantaDelivery() {
   setTimeout(() => {
@@ -3490,12 +3522,34 @@ if (trailCanvas && trailCtx) {
   }
 
   const icyFlakeSprites = {
-    flakeDendrite: createIcyFlakeSprite("flakeDendrite"),
-    flakeStellar: createIcyFlakeSprite("flakeStellar"),
-    flakeEightStar: createIcyFlakeSprite("flakeEightStar"),
-    flakeLace: createIcyFlakeSprite("flakeLace"),
-    flakeCrystalDot: createIcyFlakeSprite("flakeCrystalDot")
+    flakeDendrite: null,
+    flakeStellar: null,
+    flakeEightStar: null,
+    flakeLace: null,
+    flakeCrystalDot: null
   };
+
+  function getIcyFlakeSprite(shape) {
+    if (!(shape in icyFlakeSprites)) return null;
+    if (!icyFlakeSprites[shape]) {
+      icyFlakeSprites[shape] = createIcyFlakeSprite(shape);
+    }
+    return icyFlakeSprites[shape];
+  }
+
+  // Tạo dần 5 sprite bông tuyết lúc trình duyệt rảnh để giảm tải CPU ở giây đầu tiên mở trang
+  const warmIcyFlakeSprites = () => {
+    Object.keys(icyFlakeSprites).forEach((key) => {
+      if (!icyFlakeSprites[key]) {
+        icyFlakeSprites[key] = createIcyFlakeSprite(key);
+      }
+    });
+  };
+  if (typeof requestIdleCallback === "function") {
+    requestIdleCallback(warmIcyFlakeSprites, { timeout: 2200 });
+  } else {
+    setTimeout(warmIcyFlakeSprites, 1200);
+  }
 
   const MAX_TRAIL_PARTICLES = isLowPowerDevice ? 140 : 280;
   const strokes = [];
@@ -4099,7 +4153,7 @@ if (trailCanvas && trailCtx) {
       p.y += p.vy * dt;
       p.rotation += p.vr * dt;
 
-      const flakeSprite = icyFlakeSprites[p.shape];
+      const flakeSprite = getIcyFlakeSprite(p.shape);
       const flicker = flakeSprite
         ? 0.72 + 0.28 * Math.sin(p.age * p.flickerSpeed + p.flickerPhase)
         : 0.45 + 0.55 * Math.abs(Math.sin(p.age * p.flickerSpeed + p.flickerPhase));
