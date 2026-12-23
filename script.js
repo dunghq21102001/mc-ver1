@@ -29,7 +29,7 @@ const GREETING_CONFIG = {
   giftNotes: [
     {
       title: "Giáng sinh an lành",
-      body: "Chúc bạn một mùa Giáng sinh an lành, ấm áp nha\n :3 \n"
+      body: "Chúc bạn một mùa Giáng sinh an lành, ấm áp nha\n So bring us some figgy pudding, and a cup of good cheer :3 \n"
     },
     {
       title: "Gửi chút ấm áp",
