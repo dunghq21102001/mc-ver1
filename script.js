@@ -1975,15 +1975,38 @@ function warmImageElements(selector) {
   });
 }
 
+// Tải 3 GIF quanh lá thư theo cơ chế lười (chỉ tải sau khi Màn 1 ổn định hoặc ngay khi mở hộp quà)
+let giftGifsLoaded = false;
+function loadGiftGifOrbs() {
+  if (giftGifsLoaded) return;
+  giftGifsLoaded = true;
+  document.querySelectorAll(".gift-gif-orb__img[data-src]").forEach((img) => {
+    const src = img.getAttribute("data-src");
+    if (!src) return;
+    img.addEventListener(
+      "error",
+      () => {
+        const orb = img.closest(".gift-gif-orb");
+        if (orb) orb.style.display = "none";
+      },
+      { once: true }
+    );
+    img.src = src;
+  });
+}
+
 function scheduleStagedAssetWarmup() {
   // Giai đoạn 1 (~1.5s): Giải mã trước 16 khớp Ông già Noel & hộp quà rơi để tới 4.5s bay mượt 0 khựng
   setTimeout(() => {
     warmImageElements("#santaFlightLayer img, .gift-drop-layer img");
   }, 1500);
 
-  // Giai đoạn 2 (~4.2s): Tải & giải mã ngầm ảnh Màn 2 khi Màn 1 đã vẽ xong, cuộn xuống là hiện tức thì
+  // Giai đoạn 2 (~4.2s): Tải & giải mã ngầm ảnh Màn 2 + 3 GIF quanh lá thư khi Màn 1 đã vẽ xong
   setTimeout(() => {
-    const warmPage2 = () => warmImageElements("#giftSection img");
+    const warmPage2 = () => {
+      warmImageElements("#giftSection img");
+      loadGiftGifOrbs();
+    };
     if (typeof requestIdleCallback === "function") {
       requestIdleCallback(warmPage2, { timeout: 2000 });
     } else {
@@ -2140,6 +2163,7 @@ function openGiftBox() {
   trackCardEvent("gift_open");
 
   populateGiftCard(0);
+  loadGiftGifOrbs();
 
   const openTl = gsap.timeline({
     onComplete: () => {
@@ -2264,6 +2288,37 @@ function openGiftBox() {
             y: target.y - 11,
             rotation: target.rot + (i % 2 === 0 ? 10 : -10),
             duration: 2.2 + i * 0.32,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut"
+          });
+          charmFloatTweens.push(floatTw);
+        }
+      }
+    );
+  });
+
+  // 5. 3 quả cầu GIF bo tròn mềm mại nổi lên quanh lá thư & bồng bềnh nhẹ
+  const giftGifOrbEls = Array.from(document.querySelectorAll(".gift-gif-orb"));
+  const orbBaseRots = [-6, 6, -4];
+  giftGifOrbEls.forEach((orb, i) => {
+    const baseRot = orbBaseRots[i % orbBaseRots.length];
+    gsap.fromTo(
+      orb,
+      { opacity: 0, scale: 0.3, y: 24, rotation: baseRot - 10 },
+      {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        rotation: baseRot,
+        duration: 0.85,
+        delay: 0.62 + i * 0.16,
+        ease: "back.out(1.55)",
+        onComplete: () => {
+          const floatTw = gsap.to(orb, {
+            y: i % 2 === 0 ? -8 : 8,
+            rotation: baseRot + (i % 2 === 0 ? 3.5 : -3.5),
+            duration: 2.8 + i * 0.4,
             repeat: -1,
             yoyo: true,
             ease: "sine.inOut"

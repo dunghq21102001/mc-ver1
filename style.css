@@ -1959,6 +1959,149 @@ svg.mainSVG.is-music-playing .treeStar {
   pointer-events: auto;
 }
 
+/* 3 quả cầu tuyết thủy tinh thật có đế gỗ viền vàng, hiện trọn vẹn GIF bên trong */
+.gift-gif-orbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.gift-gif-orb {
+  --globe-size: clamp(120px, 14vw, 156px);
+  position: absolute;
+  width: var(--globe-size);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: scale(0.35);
+  will-change: transform, opacity;
+  filter: drop-shadow(0 14px 22px rgba(3, 7, 16, 0.52));
+}
+
+/* Mái vòm thủy tinh tròn trong suốt */
+.snowglobe__dome {
+  position: relative;
+  width: var(--globe-size);
+  height: var(--globe-size);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(28, 42, 72, 0.88) 0%,
+    rgba(16, 25, 46, 0.94) 68%,
+    rgba(10, 16, 32, 0.98) 100%
+  );
+  border: 2px solid rgba(232, 245, 255, 0.42);
+  box-shadow:
+    0 0 22px rgba(214, 240, 255, 0.2),
+    inset 0 0 14px rgba(196, 232, 255, 0.24),
+    inset 0 -8px 16px rgba(6, 12, 26, 0.48);
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* Vùng chứa GIF bên trong: object-fit: contain giúp thấy trọn vẹn cả GIF, bo mềm góc không bị vuông cứng */
+.snowglobe__scene {
+  position: absolute;
+  inset: 8% 8% 15% 8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.gift-gif-orb__img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 16px;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 84%, rgba(0, 0, 0, 0.55) 94%, transparent 100%);
+  mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 84%, rgba(0, 0, 0, 0.55) 94%, transparent 100%);
+}
+
+/* Lớp nền tuyết trắng cong mềm dưới đáy quả cầu */
+.snowglobe__snow {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: -4%;
+  height: 22%;
+  border-radius: 50% 50% 42% 42% / 70% 70% 30% 30%;
+  background:
+    radial-gradient(ellipse 52% 44% at 32% 28%, rgba(255, 255, 255, 0.98) 0%, rgba(230, 244, 255, 0.92) 65%, rgba(182, 214, 240, 0.85) 100%);
+  box-shadow:
+    0 -2px 8px rgba(255, 255, 255, 0.42),
+    inset 0 3px 5px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 7px rgba(132, 168, 204, 0.45);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Vệt phản chiếu kính thủy tinh cong mảnh ở rìa (trong suốt hoàn toàn ở giữa để không che GIF) */
+.snowglobe__glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 38% 18% at 30% 14%, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.12) 55%, transparent 100%),
+    radial-gradient(ellipse 14% 26% at 13% 34%, rgba(255, 255, 255, 0.24) 0%, transparent 100%),
+    radial-gradient(circle at 50% 50%, transparent 74%, rgba(212, 240, 255, 0.22) 93%, rgba(255, 255, 255, 0.42) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Đế gỗ đỏ rượu vang & vòng cổ đồng mạ vàng đặc trưng của quả cầu tuyết Giáng sinh */
+.snowglobe__base {
+  position: relative;
+  width: 72%;
+  height: calc(var(--globe-size) * 0.21);
+  margin-top: calc(var(--globe-size) * -0.075);
+  border-radius: 6px 6px 14px 14px / 5px 5px 12px 12px;
+  background:
+    linear-gradient(180deg, #e9c47a 0%, #b9853b 18%, #6d1828 24%, #4e0f1c 68%, #2e0810 100%);
+  border: 1px solid rgba(242, 206, 134, 0.56);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 244, 206, 0.65),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.5),
+    0 5px 10px rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+/* Nhãn đồng nhỏ khắc nổi ở chính giữa đế quả cầu tuyết */
+.snowglobe__base::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 34%;
+  height: 30%;
+  transform: translate(-50%, -50%);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fae2a8 0%, #c89444 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.gift-gif-orb--1 {
+  top: -16px;
+  left: calc(-1 * clamp(86px, 12vw, 174px));
+}
+
+.gift-gif-orb--2 {
+  top: 18px;
+  right: calc(-1 * clamp(86px, 12vw, 174px));
+}
+
+.gift-gif-orb--3 {
+  bottom: 8px;
+  left: calc(-1 * clamp(76px, 11vw, 162px));
+}
+
 /* Tấm lót phong bì nhung đỏ rượu vang đặt lệch nhẹ phía sau tạo chiều sâu giấy xếp lớp thật */
 .gift-card__backing {
   position: absolute;
@@ -3638,6 +3781,26 @@ html.on-page-2 .bg-star-glint {
 
   .gift-card {
     margin-bottom: -18px;
+  }
+
+  .gift-gif-orb {
+    --globe-size: clamp(78px, 21vw, 96px);
+    filter: none;
+  }
+
+  .gift-gif-orb--1 {
+    top: -46px;
+    left: -6px;
+  }
+
+  .gift-gif-orb--2 {
+    top: -42px;
+    right: -6px;
+  }
+
+  .gift-gif-orb--3 {
+    bottom: -34px;
+    left: -8px;
   }
 
   .gift-card__sheet {
